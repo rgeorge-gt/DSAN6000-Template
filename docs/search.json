@@ -1,0 +1,366 @@
+[
+  {
+    "objectID": "conclusion.html",
+    "href": "conclusion.html",
+    "title": "Conclusion and Recommendations",
+    "section": "",
+    "text": "The study demonstrates a reproducible approach to joining community battle uploads with a curated balance history. Coverage is substantial but uneven. The analysis identifies persistent weapon presence and illustrates how observed pick and win rates shift following updates.\n\n\n\n\n\n\n\nQuestion\nAnswer supported by available evidence\n\n\n\n\nQ1: Archive coverage\n5,886,306 uploads across 42 observed versions; coverage varies substantially.\n\n\nQ2: Usage\nThe earliest Splat Zones example shows different usage and performance rankings. Full metric tables support mode-era rankings.\n\n\nQ3: Modes\nPersistent examples differ by mode; Rainmaker and Splat Zones illustrate different patterns.\n\n\nQ4: Maps\nMap-level outcome estimates are not verified in the inspected outputs.\n\n\nQ5: Persistence\nSplattershot satisfies the dominance rule in every evaluated Rainmaker era.\n\n\nQ6: Concentration\nThe full-metrics importer calculates HHI and top-ten share; no trend is asserted before that calculation.\n\n\nQ7: Updates\nThe extraction audit contains 760 adjustment rows and 901 multiplayer context rows.\n\n\nQ8: Impact\nSelected cases demonstrate that usage and performance can move together or diverge after an update.\n\n\nQ9: Direction\nMixed and uncertain labels prevent a clean blanket conclusion; a filtered descriptive comparison is available through the importer.\n\n\nQ10: Review\nPersistent presence and mode-specific post-update changes are useful review signals, not proof of imbalance."
+  },
+  {
+    "objectID": "conclusion.html#findings",
+    "href": "conclusion.html#findings",
+    "title": "Conclusion and Recommendations",
+    "section": "",
+    "text": "The study demonstrates a reproducible approach to joining community battle uploads with a curated balance history. Coverage is substantial but uneven. The analysis identifies persistent weapon presence and illustrates how observed pick and win rates shift following updates.\n\n\n\n\n\n\n\nQuestion\nAnswer supported by available evidence\n\n\n\n\nQ1: Archive coverage\n5,886,306 uploads across 42 observed versions; coverage varies substantially.\n\n\nQ2: Usage\nThe earliest Splat Zones example shows different usage and performance rankings. Full metric tables support mode-era rankings.\n\n\nQ3: Modes\nPersistent examples differ by mode; Rainmaker and Splat Zones illustrate different patterns.\n\n\nQ4: Maps\nMap-level outcome estimates are not verified in the inspected outputs.\n\n\nQ5: Persistence\nSplattershot satisfies the dominance rule in every evaluated Rainmaker era.\n\n\nQ6: Concentration\nThe full-metrics importer calculates HHI and top-ten share; no trend is asserted before that calculation.\n\n\nQ7: Updates\nThe extraction audit contains 760 adjustment rows and 901 multiplayer context rows.\n\n\nQ8: Impact\nSelected cases demonstrate that usage and performance can move together or diverge after an update.\n\n\nQ9: Direction\nMixed and uncertain labels prevent a clean blanket conclusion; a filtered descriptive comparison is available through the importer.\n\n\nQ10: Review\nPersistent presence and mode-specific post-update changes are useful review signals, not proof of imbalance."
+  },
+  {
+    "objectID": "conclusion.html#recommendations-for-nintendo-and-gameplay-analysts",
+    "href": "conclusion.html#recommendations-for-nintendo-and-gameplay-analysts",
+    "title": "Conclusion and Recommendations",
+    "section": "Recommendations for Nintendo and gameplay analysts",
+    "text": "Recommendations for Nintendo and gameplay analysts\nMonitor persistence in addition to win rate. A weapon that remains near the top of the usage distribution while meeting the mode baseline over many eras deserves investigation, even if its weighted win rate is close to 50%.\nEvaluate updates at the mode level. A single overall average can hide opposing changes across objectives. Track pick share, performance and available observation days for each affected kit.\nSet evidence thresholds before action. Separate insufficient samples, incomplete windows and uncertain change labels. Confirm whether the same pattern remains under alternative window lengths and appropriate comparison groups before recommending a buff or nerf."
+  },
+  {
+    "objectID": "conclusion.html#limitations",
+    "href": "conclusion.html#limitations",
+    "title": "Conclusion and Recommendations",
+    "section": "Limitations",
+    "text": "Limitations\n\nCommunity uploads are self-selected and may contain repeated observations of one physical match.\nExcluding the uploader reduces one selection bias but does not remove dependence or make the sample representative.\nWeapon selection reflects skill, player preferences, map rotations and team composition. Patch comparisons do not control all simultaneous changes.\nThe release-note audit has unparsed historical tables and direction hints requiring manual review.\nThe newest analyzed patch has only six observed post-release days. No completed AWS execution or predictive modeling result was verified in the inspected sources."
+  },
+  {
+    "objectID": "conclusion.html#future-work",
+    "href": "conclusion.html#future-work",
+    "title": "Conclusion and Recommendations",
+    "section": "Future work",
+    "text": "Future work\nExtend the existing Parquet aggregation to map-by-mode contexts and fit a model that adjusts for available gameplay context. Use matched windows and unaffected or otherwise credible comparison groups, with dependence-aware uncertainty estimates. Audit the direction labels manually and compare results under different sample and time-window thresholds. Record any cloud execution with the actual compute configuration, runtime and outputs."
+  },
+  {
+    "objectID": "conclusion.html#final-takeaway",
+    "href": "conclusion.html#final-takeaway",
+    "title": "Conclusion and Recommendations",
+    "section": "Final takeaway",
+    "text": "Final takeaway\nThe evidence supports a monitoring framework for weapon usage and balance decisions. It does not establish that every observed change was caused by an update, or that a particular weapon should be nerfed solely because it is frequently selected."
+  },
+  {
+    "objectID": "meta.html",
+    "href": "meta.html",
+    "title": "Competitive Metagame Analysis",
+    "section": "",
+    "text": "Splatoon 3 ranked objectives impose different demands on weapon choices. Pooling the modes can conceal those differences. The committed analysis uses Splat Zones (area), Tower Control (yagura), Rainmaker (hoko) and Clam Blitz (asari)."
+  },
+  {
+    "objectID": "meta.html#q3.-differences-by-ranked-mode",
+    "href": "meta.html#q3.-differences-by-ranked-mode",
+    "title": "Competitive Metagame Analysis",
+    "section": "",
+    "text": "Splatoon 3 ranked objectives impose different demands on weapon choices. Pooling the modes can conceal those differences. The committed analysis uses Splat Zones (area), Tower Control (yagura), Rainmaker (hoko) and Clam Blitz (asari)."
+  },
+  {
+    "objectID": "meta.html#q5.-persistent-dominance",
+    "href": "meta.html#q5.-persistent-dominance",
+    "title": "Competitive Metagame Analysis",
+    "section": "Q5. Persistent dominance",
+    "text": "Q5. Persistent dominance\nThe project’s operational definition requires a weapon to rank among the ten most selected weapons in its mode-era, reach or exceed the corresponding observed win-rate baseline, and satisfy minimum sample sizes of 200 weapon picks and 5,000 mode picks. This definition measures persistent presence, not intrinsic weapon strength.\n\n\n\n\n\n\nFigure 1: Selected persistent weapons across the four ranked modes. The denominator is evaluated eras per mode.\n\n\n\n\n\n\nMode\nWeapon\nDominant eras\nLongest streak\nWeighted win rate\n\n\n\n\nSplat Zones\nSplattershot Jr.\n28 / 29\n28\n51.09%\n\n\nRainmaker\nSplattershot\n29 / 29\n29\n51.34%\n\n\nTower Control\nSplattershot\n27 / 29\n23\n51.22%\n\n\nClam Blitz\nSplattershot\n27 / 28\n23\n51.26%\n\n\n\nThe Splattershot’s persistence is notable because it satisfies the combined rule in every evaluated Rainmaker era. It is not necessarily the most powerful weapon: player skill, selection patterns and team composition all affect observed outcomes. Splat Zones shows a different example of sustained presence, with Splattershot Jr. meeting the rule in 28 of 29 eras.\n\n\n\n\n\n\nFigure 2: Weighted pick shares and win rates for the same selected weapons. The 50% line is a visual reference, not the operational mode-specific baseline.\n\n\n\nAmong these examples, weighted win rates are close to 50% even when weapons have high persistence. A developer should therefore monitor popularity and sustained presence as well as deviations in observed win rate. This chart is a selected set and does not support a population-wide correlation estimate."
+  },
+  {
+    "objectID": "meta.html#q6.-diversity-and-concentration",
+    "href": "meta.html#q6.-diversity-and-concentration",
+    "title": "Competitive Metagame Analysis",
+    "section": "Q6. Diversity and concentration",
+    "text": "Q6. Diversity and concentration\nFor a complete mode-era distribution with shares expressed as proportions, HHI is the sum of squared shares. Higher HHI indicates greater concentration. Top-ten share provides a complementary interpretation. New weapon releases, sample size and kit variants affect both measures. The optional importer computes these measures from all positive-pick metric rows after verifying that shares sum to approximately 100% within each group.\nThe figures above are based on verified published examples. To add full-distribution summaries from the complete committed CSVs, run the website importer described in WEBSITE_SETUP.md. The current section does not extrapolate from selected rows to the entire dataset."
+  },
+  {
+    "objectID": "meta.html#developer-implications",
+    "href": "meta.html#developer-implications",
+    "title": "Competitive Metagame Analysis",
+    "section": "Developer implications",
+    "text": "Developer implications\nTrack weapons with long streaks even when weighted win rates appear modest. Inspect the mode-specific context before proposing adjustments; similar average outcomes need not imply similar play patterns. The next step is to pair persistent dominance with event-window changes.\nSelected dominance data · Committed dominance CSV · Committed patch metrics"
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "Data Engineering and Computing",
+    "section": "",
+    "text": "Source\nRole\n\n\n\n\nstat.ink archive\nBattle uploads, recorded versions, outcome, map, mode, weapon slots\n\n\nCSV schema\nField definitions and uploader-slot interpretation\n\n\nNintendo historical notes and recent notes\nOfficial release dates and changes\n\n\nWeapon catalog\nKit, main, sub and special identifiers\n\n\n\nThe repository documents a compressed archive of 1.01 GiB as of November 23, 2026. The complete-archive EDA reports 5,886,306 uploads. This is an observational, volunteer sample, not a census."
+  },
+  {
+    "objectID": "data.html#data-sources",
+    "href": "data.html#data-sources",
+    "title": "Data Engineering and Computing",
+    "section": "",
+    "text": "Source\nRole\n\n\n\n\nstat.ink archive\nBattle uploads, recorded versions, outcome, map, mode, weapon slots\n\n\nCSV schema\nField definitions and uploader-slot interpretation\n\n\nNintendo historical notes and recent notes\nOfficial release dates and changes\n\n\nWeapon catalog\nKit, main, sub and special identifiers\n\n\n\nThe repository documents a compressed archive of 1.01 GiB as of November 23, 2026. The complete-archive EDA reports 5,886,306 uploads. This is an observational, volunteer sample, not a census."
+  },
+  {
+    "objectID": "data.html#processing-pipeline",
+    "href": "data.html#processing-pipeline",
+    "title": "Data Engineering and Computing",
+    "section": "Processing pipeline",
+    "text": "Processing pipeline\n\n\n\n\n\n\nFigure 1: Data engineering and analytical workflow.\n\n\n\nThe repository’s tutorial describes keeping raw columns as strings in partitioned Parquet, then selecting only necessary columns and reshaping the seven non-uploader player slots. This reduces avoidable memory pressure and allows downstream aggregation to reuse intermediate files."
+  },
+  {
+    "objectID": "data.html#units-and-quality-checks",
+    "href": "data.html#units-and-quality-checks",
+    "title": "Data Engineering and Computing",
+    "section": "Units and quality checks",
+    "text": "Units and quality checks\n\ngame-ver identifies the observed software version; a balance era can contain more than one version.\nperiod is a two-hour rotation window in UTC, not an exact match timestamp.\nA1 is the uploader; A2–A4 and B1–B4 supply the non-uploader picks.\nMatch outcomes are converted to a slot-level win indicator by comparing the recorded winning team with that slot’s team.\n\nThe initial EDA reported no missing or invalid values for rotation, version or outcome. It also identified 4,507,926 records with then-unreviewed version mappings. The subsequent Nintendo extraction audit covers all 42 observed versions. These are separate processing stages; the older EDA’s provisional labels must not be presented as the final mapping."
+  },
+  {
+    "objectID": "data.html#big-data-and-cloud-computing",
+    "href": "data.html#big-data-and-cloud-computing",
+    "title": "Data Engineering and Computing",
+    "section": "Big data and cloud computing",
+    "text": "Big data and cloud computing\nThe verified workflow uses CSV ingestion, partitioned Parquet, column projection and aggregated result tables. The repository tutorial provides a PySpark equivalent for exploding weapon slots and grouping by weapon, mode and map. Spark can distribute that operation over partitions without collecting the raw dataset into a single local dataframe.\nThe available sources do not establish that an AWS cluster was used for the final results. The following is a documented Spark approach, not a claim of a completed cloud run:\nfrom pyspark.sql import SparkSession, functions as F\nspark = SparkSession.builder.appName(\"splatoon3\").getOrCreate()\ndf = spark.read.parquet(\"data/processed/battles\")\nslots = [\"A2\", \"A3\", \"A4\", \"B1\", \"B2\", \"B3\", \"B4\"]\nlong = df.select(\"mode\", \"stage\", \"win\", F.explode(F.array(*[\n    F.struct(F.lit(s[0]).alias(\"side\"), F.col(f\"`{s}-weapon`\").alias(\"weapon\"))\n    for s in slots])).alias(\"p\"))\nlong = long.where(F.col(\"win\").isin(\"alpha\", \"bravo\") &\n                  F.col(\"p.weapon\").isNotNull() & (F.col(\"p.weapon\") != \"\"))\nlong = long.where(F.col(\"mode\").isin(\"area\", \"yagura\", \"hoko\", \"asari\"))\nsummary = (long.withColumn(\"won\", (F.col(\"win\") == F.when(\n    F.col(\"p.side\") == \"A\", \"alpha\").otherwise(\"bravo\")).cast(\"int\"))\n    .groupBy(\"mode\", \"stage\", F.col(\"p.weapon\").alias(\"weapon\"))\n    .agg(F.count(\"*\").alias(\"picks\"), F.avg(\"won\").alias(\"win_rate\"))\n    .where(\"picks &gt;= 200\"))"
+  },
+  {
+    "objectID": "data.html#reproducibility",
+    "href": "data.html#reproducibility",
+    "title": "Data Engineering and Computing",
+    "section": "Reproducibility",
+    "text": "Reproducibility\nFrom the analysis repository, the documented commands are python scripts/download_data.py, python scripts/ingest_archive.py --overwrite, and python scripts/eda_patches.py. The website consumes the existing outputs and does not need the raw archive to render. Review the tutorial before regenerating data; use the latest curated mapping for subsequent analyses.\nThe website includes a separate importer for reports/analysis/patch_weapon_metrics.csv, meta_dominance.csv and patch_impact_analysis.csv. This is a presentation-stage operation on small aggregated tables, not a substitute for distributed computation."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Evaluating Weapon Balance and Metagame Evolution in Splatoon 3",
+    "section": "",
+    "text": "Splatoon 3 is a competitive team-based game in which weapon selection changes how players contest objectives. Nintendo periodically adjusts weapons, sub weapons and specials through software updates. A balance designer needs to know whether these interventions coincide with changes in player choices and observed match performance, and whether certain weapons remain popular and successful across many updates.\nResearch question: How does the relationship between weapon selection and match outcomes vary across maps, competitive modes and balance patches in Splatoon 3?\n\n\n\nDataset and analytical coverage\nCount\n\n\n\n\nBattle upload records\n5,886,306\n\n\nObserved software versions\n42\n\n\nExtracted adjustment rows\n760\n\n\nPatch comparison rows\n5,064\n\n\n\nThe full-archive EDA covers September 26, 2022 through November 23, 2026. Records are volunteer stat.ink uploads, not deduplicated Nintendo matches. The comparison count includes low-sample and mixed-direction rows; it is not the number of independent interventions."
+  },
+  {
+    "objectID": "index.html#sec-introduction",
+    "href": "index.html#sec-introduction",
+    "title": "Evaluating Weapon Balance and Metagame Evolution in Splatoon 3",
+    "section": "",
+    "text": "Splatoon 3 is a competitive team-based game in which weapon selection changes how players contest objectives. Nintendo periodically adjusts weapons, sub weapons and specials through software updates. A balance designer needs to know whether these interventions coincide with changes in player choices and observed match performance, and whether certain weapons remain popular and successful across many updates.\nResearch question: How does the relationship between weapon selection and match outcomes vary across maps, competitive modes and balance patches in Splatoon 3?\n\n\n\nDataset and analytical coverage\nCount\n\n\n\n\nBattle upload records\n5,886,306\n\n\nObserved software versions\n42\n\n\nExtracted adjustment rows\n760\n\n\nPatch comparison rows\n5,064\n\n\n\nThe full-archive EDA covers September 26, 2022 through November 23, 2026. Records are volunteer stat.ink uploads, not deduplicated Nintendo matches. The comparison count includes low-sample and mixed-direction rows; it is not the number of independent interventions."
+  },
+  {
+    "objectID": "index.html#dataset",
+    "href": "index.html#dataset",
+    "title": "Evaluating Weapon Balance and Metagame Evolution in Splatoon 3",
+    "section": "Dataset",
+    "text": "Dataset\nThe study joins the stat.ink battle archive with Nintendo’s historical update notes and recent update notes. A weapon catalog links individual kits with shared main, sub and special weapons (stat.ink, n.d.; Nintendo, n.d.-b, n.d.-a)."
+  },
+  {
+    "objectID": "index.html#methodology",
+    "href": "index.html#methodology",
+    "title": "Evaluating Weapon Balance and Metagame Evolution in Splatoon 3",
+    "section": "Methodology",
+    "text": "Methodology\nThe existing pipeline converts the archive into partitioned Parquet and aggregates non-uploader weapon selections. The later analysis separates software versions from balance eras, measures persistence within four ranked modes, and compares weapon outcomes around official patch dates. See Data Engineering and Computing for the pipeline and Balance Patches for the event-window design."
+  },
+  {
+    "objectID": "index.html#key-findings-preview",
+    "href": "index.html#key-findings-preview",
+    "title": "Evaluating Weapon Balance and Metagame Evolution in Splatoon 3",
+    "section": "Key findings preview",
+    "text": "Key findings preview\n\nPersistent presence: Splattershot meets the project’s combined popularity/performance dominance rule in 29 of 29 evaluated Rainmaker eras. Its weighted observed win rate is 51.34%, demonstrating why persistence and win rate should be examined together.\nPatch response: after version 2.0.0, .96 Gal pick share falls in all four ranked modes in the recorded comparison; observed win rate falls in three. This is descriptive, not an estimate of the causal effect of the Ink Vac adjustment.\nCoverage matters: version 12.0.0 has only six observed post-release days in the archive. Short or incomplete windows require special caution."
+  },
+  {
+    "objectID": "index.html#website-navigation",
+    "href": "index.html#website-navigation",
+    "title": "Evaluating Weapon Balance and Metagame Evolution in Splatoon 3",
+    "section": "Website navigation",
+    "text": "Website navigation\n\n\n\nPage\nFocus\n\n\n\n\nBusiness Questions\nResearch design and technical approaches\n\n\nData & Computing\nSources, data quality and reproducibility\n\n\nEDA\nCoverage and sample characteristics\n\n\nMetagame\nPersistent popularity and observed win rates\n\n\nBalance Patches\nNintendo event history and pre/post outcomes\n\n\nConclusion\nFindings, recommendations and limitations"
+  },
+  {
+    "objectID": "index.html#repository",
+    "href": "index.html#repository",
+    "title": "Evaluating Weapon Balance and Metagame Evolution in Splatoon 3",
+    "section": "Repository",
+    "text": "Repository\nAnalysis source code and outputs · Website source\nThe numerical preview uses the committed analysis repository (rgeorge-gt 2026), specifically the EDA report, dominance table, patch comparison table and extraction audit."
+  },
+  {
+    "objectID": "index.html#references",
+    "href": "index.html#references",
+    "title": "Evaluating Weapon Balance and Metagame Evolution in Splatoon 3",
+    "section": "References",
+    "text": "References\n\n\nNintendo. n.d.-a. “How to Update Splatoon 3.” https://en-americas-support.nintendo.com/app/answers/detail/a_id/59461/.\n\n\n———. n.d.-b. “Splatoon 3 Update History.” https://en-americas-support.nintendo.com/app/answers/detail/a_id/61257/.\n\n\nrgeorge-gt. 2026. “DSAN 6000 Splatoon 3 Final Project: Analysis Repository.” https://github.com/rgeorge-gt/dsan6000-final-project.\n\n\nstat.ink. n.d. “Splatoon 3 Battle Results CSV Archive.” https://dl-stats.stats.ink/splatoon-3/battle-results-csv/."
+  },
+  {
+    "objectID": "business-questions.html",
+    "href": "business-questions.html",
+    "title": "Business Questions and Technical Approaches",
+    "section": "",
+    "text": "The intended audience is a game balance or gameplay analytics team. The questions distinguish archive coverage, observed weapon behavior and intervention response."
+  },
+  {
+    "objectID": "business-questions.html#research-framework",
+    "href": "business-questions.html#research-framework",
+    "title": "Business Questions and Technical Approaches",
+    "section": "",
+    "text": "The intended audience is a game balance or gameplay analytics team. The questions distinguish archive coverage, observed weapon behavior and intervention response."
+  },
+  {
+    "objectID": "business-questions.html#q1.-what-is-the-coverage-of-the-battle-archive",
+    "href": "business-questions.html#q1.-what-is-the-coverage-of-the-battle-archive",
+    "title": "Business Questions and Technical Approaches",
+    "section": "Q1. What is the coverage of the battle archive?",
+    "text": "Q1. What is the coverage of the battle archive?\nType: EDA\nAggregate upload counts by recorded software version and examine the first/last observed rotation. Compare archive duration and version volume to identify uneven coverage. Output: version-level counts and coverage charts."
+  },
+  {
+    "objectID": "business-questions.html#q2.-which-weapons-are-frequently-selected-within-ranked-modes",
+    "href": "business-questions.html#q2.-which-weapons-are-frequently-selected-within-ranked-modes",
+    "title": "Business Questions and Technical Approaches",
+    "section": "Q2. Which weapons are frequently selected within ranked modes?",
+    "text": "Q2. Which weapons are frequently selected within ranked modes?\nType: EDA\nReshape the seven non-uploader slots; count selections within each balance era and mode. Calculate pick share using total observed selections in the same group. Output: ranked weapon tables and mode-specific pick shares."
+  },
+  {
+    "objectID": "business-questions.html#q3.-how-do-weapon-choices-and-results-differ-by-mode",
+    "href": "business-questions.html#q3.-how-do-weapon-choices-and-results-differ-by-mode",
+    "title": "Business Questions and Technical Approaches",
+    "section": "Q3. How do weapon choices and results differ by mode?",
+    "text": "Q3. How do weapon choices and results differ by mode?\nType: comparative EDA\nCompare the same kit across Splat Zones, Tower Control, Rainmaker and Clam Blitz. Compute observed win rates and use mode-specific denominators. Output: mode-stratified summaries and dominance comparisons."
+  },
+  {
+    "objectID": "business-questions.html#q4.-how-do-weapon-outcomes-differ-across-maps",
+    "href": "business-questions.html#q4.-how-do-weapon-outcomes-differ-across-maps",
+    "title": "Business Questions and Technical Approaches",
+    "section": "Q4. How do weapon outcomes differ across maps?",
+    "text": "Q4. How do weapon outcomes differ across maps?\nType: contextual analysis\nGroup ranked picks by map, mode and weapon, retain a minimum of 200 picks per cell, and compare win rates within comparable contexts. The repository tutorial documents Parquet and Spark implementations; no map-level result is asserted here."
+  },
+  {
+    "objectID": "business-questions.html#q5.-which-weapons-remain-dominant-across-balance-eras",
+    "href": "business-questions.html#q5.-which-weapons-remain-dominant-across-balance-eras",
+    "title": "Business Questions and Technical Approaches",
+    "section": "Q5. Which weapons remain dominant across balance eras?",
+    "text": "Q5. Which weapons remain dominant across balance eras?\nType: longitudinal descriptive analysis\nApply the repository’s rule: top-ten usage, observed win rate at or above the mode-era baseline, at least 200 weapon picks and at least 5,000 mode picks. Count qualified dominant eras and consecutive streaks."
+  },
+  {
+    "objectID": "business-questions.html#q6.-does-metagame-concentration-change-across-eras",
+    "href": "business-questions.html#q6.-does-metagame-concentration-change-across-eras",
+    "title": "Business Questions and Technical Approaches",
+    "section": "Q6. Does metagame concentration change across eras?",
+    "text": "Q6. Does metagame concentration change across eras?\nType: concentration analysis\nCalculate HHI as the sum of squared weapon shares and the top-ten cumulative share within each mode-era. Use the complete positive-pick distribution, not a sample of popular weapons. The optional website importer performs this calculation from the existing metrics CSV."
+  },
+  {
+    "objectID": "business-questions.html#q7.-which-updates-contain-documented-balance-changes",
+    "href": "business-questions.html#q7.-which-updates-contain-documented-balance-changes",
+    "title": "Business Questions and Technical Approaches",
+    "section": "Q7. Which updates contain documented balance changes?",
+    "text": "Q7. Which updates contain documented balance changes?\nType: data integration\nExtract official update versions and adjustment text, record source URLs, and separate direct weapon changes from contextual multiplayer changes. Retain uncertain classifications for review."
+  },
+  {
+    "objectID": "business-questions.html#q8.-how-do-affected-weapons-change-after-an-update",
+    "href": "business-questions.html#q8.-how-do-affected-weapons-change-after-an-update",
+    "title": "Business Questions and Technical Approaches",
+    "section": "Q8. How do affected weapons change after an update?",
+    "text": "Q8. How do affected weapons change after an update?\nType: event-window comparison\nCompare observed pick and win rates in nominal 21-day pre/post windows excluding release day. Calculate absolute percentage-point changes and report observed days and sample sizes. Do not infer causal effects from before/after differences."
+  },
+  {
+    "objectID": "business-questions.html#q9.-do-buff-and-nerf-labels-predict-the-direction-of-observed-response",
+    "href": "business-questions.html#q9.-do-buff-and-nerf-labels-predict-the-direction-of-observed-response",
+    "title": "Business Questions and Technical Approaches",
+    "section": "Q9. Do buff and nerf labels predict the direction of observed response?",
+    "text": "Q9. Do buff and nerf labels predict the direction of observed response?\nType: descriptive comparison\nSeparate exact single-direction labels from mixed or interpretation-required rows. Compare the distribution of percentage-point changes and report group sizes. A formal inference would need dependence-aware uncertainty estimates and manually reviewed labels."
+  },
+  {
+    "objectID": "business-questions.html#q10.-which-weapons-warrant-additional-balance-review",
+    "href": "business-questions.html#q10.-which-weapons-warrant-additional-balance-review",
+    "title": "Business Questions and Technical Approaches",
+    "section": "Q10. Which weapons warrant additional balance review?",
+    "text": "Q10. Which weapons warrant additional balance review?\nType: decision support\nUse sustained dominance, mode differences and post-update response to prioritize investigation. Require sufficient samples and contextual review before recommending a specific balance change."
+  },
+  {
+    "objectID": "eda.html",
+    "href": "eda.html",
+    "title": "Exploratory Data Analysis",
+    "section": "",
+    "text": "Metric\nInitial full-archive EDA\n\n\n\n\nBattle upload records\n5,886,306\n\n\nObserved software versions\n42\n\n\nFirst observed rotation (UTC)\n2022-09-26 00:00\n\n\nLast observed rotation (UTC)\n2026-11-23 22:00\n\n\nMissing/invalid version, period or outcome\n0 each\n\n\n\n\n\n\n\n\n\nFigure 1: Upload counts by recorded software version. Source: initial EDA report; versions are not balance eras.\n\n\n\nVersion 9.1.0 has the largest observed upload count (369,835), while the earliest observed version has 5,584. Version 12.0.0 contributes 25,101 records. Counts reflect both the length of each release period and community reporting volume; they should not be interpreted as active player counts.\n\n\n\n\n\n\nFigure 2: Upload volume grouped by major software version, not normalized by time.\n\n\n\nThe coverage distribution motivates comparisons based on proportions and explicit sample-size checks rather than raw counts alone. Download the version counts used in both figures."
+  },
+  {
+    "objectID": "eda.html#q1.-archive-coverage",
+    "href": "eda.html#q1.-archive-coverage",
+    "title": "Exploratory Data Analysis",
+    "section": "",
+    "text": "Metric\nInitial full-archive EDA\n\n\n\n\nBattle upload records\n5,886,306\n\n\nObserved software versions\n42\n\n\nFirst observed rotation (UTC)\n2022-09-26 00:00\n\n\nLast observed rotation (UTC)\n2026-11-23 22:00\n\n\nMissing/invalid version, period or outcome\n0 each\n\n\n\n\n\n\n\n\n\nFigure 1: Upload counts by recorded software version. Source: initial EDA report; versions are not balance eras.\n\n\n\nVersion 9.1.0 has the largest observed upload count (369,835), while the earliest observed version has 5,584. Version 12.0.0 contributes 25,101 records. Counts reflect both the length of each release period and community reporting volume; they should not be interpreted as active player counts.\n\n\n\n\n\n\nFigure 2: Upload volume grouped by major software version, not normalized by time.\n\n\n\nThe coverage distribution motivates comparisons based on proportions and explicit sample-size checks rather than raw counts alone. Download the version counts used in both figures."
+  },
+  {
+    "objectID": "eda.html#q2.-measuring-weapon-selection",
+    "href": "eda.html#q2.-measuring-weapon-selection",
+    "title": "Exploratory Data Analysis",
+    "section": "Q2. Measuring weapon selection",
+    "text": "Q2. Measuring weapon selection\nFor a given mode and era, pick share is the number of observed selections of a weapon divided by all eligible selections in that group. Win rate is the number of winning selections divided by selections with a valid outcome. A match can contribute multiple selections, so individual picks are not independent observations.\nIn the earliest observed Splat Zones era (1.1.1), the committed metrics report 10,164 eligible selections. The .52 Gal accounts for 741 (7.29%) and Splattershot accounts for 713 (7.01%). Their observed win rates are 48.31% and 50.77%, respectively. The mode baseline is 49.05%. The difference illustrates why usage alone is not a performance measure.\n\n\n\nWeapon\nPicks\nPick share\nWin rate\n\n\n\n\n.52 Gal\n741\n7.29%\n48.31%\n\n\nSplattershot\n713\n7.01%\n50.77%\n\n\nSloshing Machine (screwslosher)\n675\n6.64%\n52.59%\n\n\nSplattershot Jr.\n629\n6.19%\n50.40%\n\n\nSplash-o-matic\n606\n5.96%\n53.47%"
+  },
+  {
+    "objectID": "eda.html#q3-and-q4.-context-matters",
+    "href": "eda.html#q3-and-q4.-context-matters",
+    "title": "Exploratory Data Analysis",
+    "section": "Q3 and Q4. Context matters",
+    "text": "Q3 and Q4. Context matters\nMode-specific summaries are available in the committed metrics. Map-level results require the deeper Parquet aggregation documented in the repository; no map ranking is asserted here. In both cases, use a minimum pick count and compare within compatible mode/era contexts."
+  },
+  {
+    "objectID": "eda.html#complete-aggregate-summaries",
+    "href": "eda.html#complete-aggregate-summaries",
+    "title": "Exploratory Data Analysis",
+    "section": "Complete aggregate summaries",
+    "text": "Complete aggregate summaries\nThe figures above are based on verified published examples. To add full-distribution summaries from the complete committed CSVs, run the website importer described in WEBSITE_SETUP.md. The current section does not extrapolate from selected rows to the entire dataset."
+  },
+  {
+    "objectID": "eda.html#sources",
+    "href": "eda.html#sources",
+    "title": "Exploratory Data Analysis",
+    "section": "Sources",
+    "text": "Sources\nInitial EDA report · Patch weapon metrics"
+  },
+  {
+    "objectID": "balance-patches.html",
+    "href": "balance-patches.html",
+    "title": "Balance Patch Impact Analysis",
+    "section": "",
+    "text": "Nintendo’s notes distinguish direct adjustments from other multiplayer changes. The project extracts version dates, scope, affected weapon names, change text and direction hints. A catalog maps adjustments affecting shared main, sub or special weapons to individual weapon kits. Multiple changes may affect the same kit in one update.\n\n\n\n\n\n\nFigure 1: Extracted event-row counts from the Nintendo history audit; rows are not unique patches.\n\n\n\n\n\n\nAudit metric\nCount\n\n\n\n\nVersions in supplied Nintendo history\n44\n\n\nObserved archive versions covered\n42 / 42\n\n\nWeapon adjustment rows\n760\n\n\nMultiplayer context rows\n901\n\n\nHistorical tables not parsed\n21\n\n\n\nComplete version coverage does not guarantee that all details are parsed or that direction labels are reliable. The audit explicitly records unparsed tables and requires manual interpretation of ambiguous changes."
+  },
+  {
+    "objectID": "balance-patches.html#q7.-constructing-the-intervention-history",
+    "href": "balance-patches.html#q7.-constructing-the-intervention-history",
+    "title": "Balance Patch Impact Analysis",
+    "section": "",
+    "text": "Nintendo’s notes distinguish direct adjustments from other multiplayer changes. The project extracts version dates, scope, affected weapon names, change text and direction hints. A catalog maps adjustments affecting shared main, sub or special weapons to individual weapon kits. Multiple changes may affect the same kit in one update.\n\n\n\n\n\n\nFigure 1: Extracted event-row counts from the Nintendo history audit; rows are not unique patches.\n\n\n\n\n\n\nAudit metric\nCount\n\n\n\n\nVersions in supplied Nintendo history\n44\n\n\nObserved archive versions covered\n42 / 42\n\n\nWeapon adjustment rows\n760\n\n\nMultiplayer context rows\n901\n\n\nHistorical tables not parsed\n21\n\n\n\nComplete version coverage does not guarantee that all details are parsed or that direction labels are reliable. The audit explicitly records unparsed tables and requires manual interpretation of ambiguous changes."
+  },
+  {
+    "objectID": "balance-patches.html#q8.-event-window-methodology",
+    "href": "balance-patches.html#q8.-event-window-methodology",
+    "title": "Balance Patch Impact Analysis",
+    "section": "Q8. Event-window methodology",
+    "text": "Q8. Event-window methodology\nThe committed impact table contains 5,064 weapon–patch–mode comparisons. It uses nominal 21-day windows before and after the official release date, excluding release day. Actual observed days can be fewer. Pick share is normalized by all mode picks in the corresponding window, and the post-minus-pre change is reported in percentage points. Win-rate changes use the same difference scale. The sample status is retained and low-sample comparisons should not be treated as stable estimates."
+  },
+  {
+    "objectID": "balance-patches.html#case-study-1-.96-gal-version-2.0.0",
+    "href": "balance-patches.html#case-study-1-.96-gal-version-2.0.0",
+    "title": "Balance Patch Impact Analysis",
+    "section": "Case study 1: .96 Gal, version 2.0.0",
+    "text": "Case study 1: .96 Gal, version 2.0.0\nThe catalog associates this kit with Ink Vac, a special weapon changed in the update. Its recorded label is requires_interpretation. Observed pick share falls in all four modes. In Rainmaker it moves from 0.737% to 0.408%, a decline of 0.330 percentage points (44.7% relative). Observed win rate also drops from 50.31% to 47.04%. Clam Blitz is an exception on performance, with a slight increase in win rate despite lower usage."
+  },
+  {
+    "objectID": "balance-patches.html#case-study-2-luna-blaster-version-8.0.0",
+    "href": "balance-patches.html#case-study-2-luna-blaster-version-8.0.0",
+    "title": "Balance Patch Impact Analysis",
+    "section": "Case study 2: Luna Blaster, version 8.0.0",
+    "text": "Case study 2: Luna Blaster, version 8.0.0\nThe committed main-weapon comparison shows lower pick share and observed win rate in every ranked mode. In Clam Blitz, observed win rate moves from 57.03% to 50.17% (−6.86 percentage points), based on 263 pre-window and 287 post-window picks. The direction label requires interpretation; the result does not establish that the adjustment was a nerf or caused the observed decline."
+  },
+  {
+    "objectID": "balance-patches.html#case-study-3-neo-splash-o-matic-version-12.0.0",
+    "href": "balance-patches.html#case-study-3-neo-splash-o-matic-version-12.0.0",
+    "title": "Balance Patch Impact Analysis",
+    "section": "Case study 3: Neo Splash-o-matic, version 12.0.0",
+    "text": "Case study 3: Neo Splash-o-matic, version 12.0.0\nThe recorded change labels contain both buff and nerf. In Splat Zones, observed win rate rises from 50.56% to 53.33% while pick share falls slightly. Rainmaker shows a decline in both outcomes. Only six post-update days are observed, so this comparison is especially preliminary.\n\n\n\n\n\n\nFigure 2: Change in pick share for the three selected kit/update examples, by ranked mode. Positive and negative values represent observed differences, not causal effects.\n\n\n\n\n\n\n\n\n\nFigure 3: Change in observed win rate for the same examples. Version 12.0.0 has only six observed post-update days.\n\n\n\nDownload the selected case-study rows. These three cases are illustrative, not a random or representative sample of all changes."
+  },
+  {
+    "objectID": "balance-patches.html#q9.-buffs-versus-nerfs",
+    "href": "balance-patches.html#q9.-buffs-versus-nerfs",
+    "title": "Balance Patch Impact Analysis",
+    "section": "Q9. Buffs versus nerfs",
+    "text": "Q9. Buffs versus nerfs\nThe direction field can contain multiple labels, ambiguous interpretations or incomplete information. A valid descriptive comparison should isolate exact single-direction labels and distinguish them from mixed/uncertain rows. The importer reports group counts and median changes using the source’s sufficient-sample label and a minimum observed-day filter. It does not assert statistical significance. A more rigorous study would compare affected kits against credible controls, handle concurrent changes and account for dependence within patches and uploads.\nThe figures above are based on verified published examples. To add full-distribution summaries from the complete committed CSVs, run the website importer described in WEBSITE_SETUP.md. The current section does not extrapolate from selected rows to the entire dataset."
+  },
+  {
+    "objectID": "balance-patches.html#interpretation-for-balance-designers",
+    "href": "balance-patches.html#interpretation-for-balance-designers",
+    "title": "Balance Patch Impact Analysis",
+    "section": "Interpretation for balance designers",
+    "text": "Interpretation for balance designers\nNormalize pick counts before comparing update periods. Distinguish the direction of a documented mechanical change from its observed consequences. Investigate conflicting responses across modes, and revisit incomplete recent windows before making decisions. A before/after association alone is insufficient to claim that an update improved overall game balance."
+  },
+  {
+    "objectID": "balance-patches.html#sources",
+    "href": "balance-patches.html#sources",
+    "title": "Balance Patch Impact Analysis",
+    "section": "Sources",
+    "text": "Sources\nNintendo extraction audit · Timeline · Adjustment catalog · Full patch-impact CSV"
+  }
+]

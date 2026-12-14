@@ -1,0 +1,46 @@
+---
+title: Conclusion and Recommendations
+title-block-banner: '#041e42'
+title-block-banner-color: '#e3e3e5'
+---
+
+## Findings
+
+The study demonstrates a reproducible approach to joining community battle uploads with a curated balance history. Coverage is substantial but uneven. The analysis identifies persistent weapon presence and illustrates how observed pick and win rates shift following updates.
+
+| Question | Answer supported by available evidence |
+|---|---|
+| Q1: Archive coverage | 5,886,306 uploads across 42 observed versions; coverage varies substantially. |
+| Q2: Usage | The earliest Splat Zones example shows different usage and performance rankings. Full metric tables support mode-era rankings. |
+| Q3: Modes | Persistent examples differ by mode; Rainmaker and Splat Zones illustrate different patterns. |
+| Q4: Maps | Map-level outcome estimates are not verified in the inspected outputs. |
+| Q5: Persistence | Splattershot satisfies the dominance rule in every evaluated Rainmaker era. |
+| Q6: Concentration | The full-metrics importer calculates HHI and top-ten share; no trend is asserted before that calculation. |
+| Q7: Updates | The extraction audit contains 760 adjustment rows and 901 multiplayer context rows. |
+| Q8: Impact | Selected cases demonstrate that usage and performance can move together or diverge after an update. |
+| Q9: Direction | Mixed and uncertain labels prevent a clean blanket conclusion; a filtered descriptive comparison is available through the importer. |
+| Q10: Review | Persistent presence and mode-specific post-update changes are useful review signals, not proof of imbalance. |
+
+## Recommendations for Nintendo and gameplay analysts
+
+**Monitor persistence in addition to win rate.** A weapon that remains near the top of the usage distribution while meeting the mode baseline over many eras deserves investigation, even if its weighted win rate is close to 50%.
+
+**Evaluate updates at the mode level.** A single overall average can hide opposing changes across objectives. Track pick share, performance and available observation days for each affected kit.
+
+**Set evidence thresholds before action.** Separate insufficient samples, incomplete windows and uncertain change labels. Confirm whether the same pattern remains under alternative window lengths and appropriate comparison groups before recommending a buff or nerf.
+
+## Limitations
+
+- Community uploads are self-selected and may contain repeated observations of one physical match.
+- Excluding the uploader reduces one selection bias but does not remove dependence or make the sample representative.
+- Weapon selection reflects skill, player preferences, map rotations and team composition. Patch comparisons do not control all simultaneous changes.
+- The release-note audit has unparsed historical tables and direction hints requiring manual review.
+- The newest analyzed patch has only six observed post-release days. No completed AWS execution or predictive modeling result was verified in the inspected sources.
+
+## Future work
+
+Extend the existing Parquet aggregation to map-by-mode contexts and fit a model that adjusts for available gameplay context. Use matched windows and unaffected or otherwise credible comparison groups, with dependence-aware uncertainty estimates. Audit the direction labels manually and compare results under different sample and time-window thresholds. Record any cloud execution with the actual compute configuration, runtime and outputs.
+
+## Final takeaway
+
+The evidence supports a monitoring framework for weapon usage and balance decisions. It does not establish that every observed change was caused by an update, or that a particular weapon should be nerfed solely because it is frequently selected.

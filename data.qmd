@@ -1,0 +1,61 @@
+---
+title: Data Engineering and Computing
+title-block-banner: '#041e42'
+title-block-banner-color: '#e3e3e5'
+---
+
+## Data sources
+
+| Source | Role |
+|---|---|
+| [stat.ink archive](https://dl-stats.stats.ink/splatoon-3/battle-results-csv/) | Battle uploads, recorded versions, outcome, map, mode, weapon slots |
+| [CSV schema](https://github.com/fetus-hina/stat.ink/wiki/Spl3-%EF%BC%8D-CSV-Schema-%EF%BC%8D-Battle) | Field definitions and uploader-slot interpretation |
+| [Nintendo historical notes](https://en-americas-support.nintendo.com/app/answers/detail/a_id/61257/) and [recent notes](https://en-americas-support.nintendo.com/app/answers/detail/a_id/59461/) | Official release dates and changes |
+| [Weapon catalog](https://github.com/rgeorge-gt/dsan6000-final-project/blob/main/config/statink_weapon_catalog.csv) | Kit, main, sub and special identifiers |
+
+The repository documents a compressed archive of 1.01 GiB as of November 23, 2026. The complete-archive EDA reports 5,886,306 uploads. This is an observational, volunteer sample, not a census.
+
+## Processing pipeline
+
+![Data engineering and analytical workflow.](images/processing_pipeline.png){#fig-pipeline width="90%"}
+
+The repository's tutorial describes keeping raw columns as strings in partitioned Parquet, then selecting only necessary columns and reshaping the seven non-uploader player slots. This reduces avoidable memory pressure and allows downstream aggregation to reuse intermediate files.
+
+## Units and quality checks
+
+- `game-ver` identifies the observed software version; a balance era can contain more than one version.
+- `period` is a two-hour rotation window in UTC, not an exact match timestamp.
+- A1 is the uploader; A2–A4 and B1–B4 supply the non-uploader picks.
+- Match outcomes are converted to a slot-level win indicator by comparing the recorded winning team with that slot's team.
+
+The initial EDA reported no missing or invalid values for rotation, version or outcome. It also identified 4,507,926 records with then-unreviewed version mappings. The subsequent Nintendo extraction audit covers all 42 observed versions. These are separate processing stages; the older EDA's provisional labels must not be presented as the final mapping.
+
+## Big data and cloud computing
+
+The verified workflow uses CSV ingestion, partitioned Parquet, column projection and aggregated result tables. The [repository tutorial](https://github.com/rgeorge-gt/dsan6000-final-project/blob/main/TUTORIAL.md) provides a PySpark equivalent for exploding weapon slots and grouping by weapon, mode and map. Spark can distribute that operation over partitions without collecting the raw dataset into a single local dataframe.
+
+The available sources do not establish that an AWS cluster was used for the final results. The following is a documented Spark approach, not a claim of a completed cloud run:
+
+```python
+from pyspark.sql import SparkSession, functions as F
+spark = SparkSession.builder.appName("splatoon3").getOrCreate()
+df = spark.read.parquet("data/processed/battles")
+slots = ["A2", "A3", "A4", "B1", "B2", "B3", "B4"]
+long = df.select("mode", "stage", "win", F.explode(F.array(*[
+    F.struct(F.lit(s[0]).alias("side"), F.col(f"`{s}-weapon`").alias("weapon"))
+    for s in slots])).alias("p"))
+long = long.where(F.col("win").isin("alpha", "bravo") &
+                  F.col("p.weapon").isNotNull() & (F.col("p.weapon") != ""))
+long = long.where(F.col("mode").isin("area", "yagura", "hoko", "asari"))
+summary = (long.withColumn("won", (F.col("win") == F.when(
+    F.col("p.side") == "A", "alpha").otherwise("bravo")).cast("int"))
+    .groupBy("mode", "stage", F.col("p.weapon").alias("weapon"))
+    .agg(F.count("*").alias("picks"), F.avg("won").alias("win_rate"))
+    .where("picks >= 200"))
+```
+
+## Reproducibility
+
+From the analysis repository, the documented commands are `python scripts/download_data.py`, `python scripts/ingest_archive.py --overwrite`, and `python scripts/eda_patches.py`. The website consumes the existing outputs and does not need the raw archive to render. Review [the tutorial](https://github.com/rgeorge-gt/dsan6000-final-project/blob/main/TUTORIAL.md) before regenerating data; use the latest curated mapping for subsequent analyses.
+
+The website includes a separate importer for `reports/analysis/patch_weapon_metrics.csv`, `meta_dominance.csv` and `patch_impact_analysis.csv`. This is a presentation-stage operation on small aggregated tables, not a substitute for distributed computation.

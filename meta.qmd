@@ -1,0 +1,40 @@
+---
+title: Competitive Metagame Analysis
+title-block-banner: '#041e42'
+title-block-banner-color: '#e3e3e5'
+---
+
+## Q3. Differences by ranked mode
+
+Splatoon 3 ranked objectives impose different demands on weapon choices. Pooling the modes can conceal those differences. The committed analysis uses Splat Zones (`area`), Tower Control (`yagura`), Rainmaker (`hoko`) and Clam Blitz (`asari`).
+
+## Q5. Persistent dominance
+
+The project's operational definition requires a weapon to rank among the ten most selected weapons in its mode-era, reach or exceed the corresponding observed win-rate baseline, and satisfy minimum sample sizes of 200 weapon picks and 5,000 mode picks. This definition measures persistent presence, not intrinsic weapon strength.
+
+![Selected persistent weapons across the four ranked modes. The denominator is evaluated eras per mode.](assets/figures/dominance.png){#fig-dominance width="95%"}
+
+| Mode | Weapon | Dominant eras | Longest streak | Weighted win rate |
+|---|---|---:|---:|---:|
+| Splat Zones | Splattershot Jr. | 28 / 29 | 28 | 51.09% |
+| Rainmaker | Splattershot | 29 / 29 | 29 | 51.34% |
+| Tower Control | Splattershot | 27 / 29 | 23 | 51.22% |
+| Clam Blitz | Splattershot | 27 / 28 | 23 | 51.26% |
+
+The Splattershot's persistence is notable because it satisfies the combined rule in every evaluated Rainmaker era. It is not necessarily the most powerful weapon: player skill, selection patterns and team composition all affect observed outcomes. Splat Zones shows a different example of sustained presence, with Splattershot Jr. meeting the rule in 28 of 29 eras.
+
+![Weighted pick shares and win rates for the same selected weapons. The 50% line is a visual reference, not the operational mode-specific baseline.](assets/figures/popularity_performance.png){#fig-popularity-performance width="95%"}
+
+Among these examples, weighted win rates are close to 50% even when weapons have high persistence. A developer should therefore monitor popularity and sustained presence as well as deviations in observed win rate. This chart is a selected set and does not support a population-wide correlation estimate.
+
+## Q6. Diversity and concentration
+
+For a complete mode-era distribution with shares expressed as proportions, HHI is the sum of squared shares. Higher HHI indicates greater concentration. Top-ten share provides a complementary interpretation. New weapon releases, sample size and kit variants affect both measures. The optional importer computes these measures from all positive-pick metric rows after verifying that shares sum to approximately 100% within each group.
+
+{{< include _includes/meta-full.qmd >}}
+
+## Developer implications
+
+Track weapons with long streaks even when weighted win rates appear modest. Inspect the mode-specific context before proposing adjustments; similar average outcomes need not imply similar play patterns. The next step is to pair persistent dominance with event-window changes.
+
+[Selected dominance data](assets/data/dominance_examples.csv) · [Committed dominance CSV](https://github.com/rgeorge-gt/dsan6000-final-project/blob/main/reports/analysis/meta_dominance.csv) · [Committed patch metrics](https://github.com/rgeorge-gt/dsan6000-final-project/blob/main/reports/analysis/patch_weapon_metrics.csv)

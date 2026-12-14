@@ -1,0 +1,69 @@
+---
+title: Business Questions and Technical Approaches
+title-block-banner: '#041e42'
+title-block-banner-color: '#e3e3e5'
+---
+
+## Research framework
+
+The intended audience is a game balance or gameplay analytics team. The questions distinguish archive coverage, observed weapon behavior and intervention response.
+
+## Q1. What is the coverage of the battle archive?
+
+**Type:** EDA
+
+Aggregate upload counts by recorded software version and examine the first/last observed rotation. Compare archive duration and version volume to identify uneven coverage. Output: version-level counts and coverage charts.
+
+## Q2. Which weapons are frequently selected within ranked modes?
+
+**Type:** EDA
+
+Reshape the seven non-uploader slots; count selections within each balance era and mode. Calculate pick share using total observed selections in the same group. Output: ranked weapon tables and mode-specific pick shares.
+
+## Q3. How do weapon choices and results differ by mode?
+
+**Type:** comparative EDA
+
+Compare the same kit across Splat Zones, Tower Control, Rainmaker and Clam Blitz. Compute observed win rates and use mode-specific denominators. Output: mode-stratified summaries and dominance comparisons.
+
+## Q4. How do weapon outcomes differ across maps?
+
+**Type:** contextual analysis
+
+Group ranked picks by map, mode and weapon, retain a minimum of 200 picks per cell, and compare win rates within comparable contexts. The repository tutorial documents Parquet and Spark implementations; no map-level result is asserted here.
+
+## Q5. Which weapons remain dominant across balance eras?
+
+**Type:** longitudinal descriptive analysis
+
+Apply the repository's rule: top-ten usage, observed win rate at or above the mode-era baseline, at least 200 weapon picks and at least 5,000 mode picks. Count qualified dominant eras and consecutive streaks.
+
+## Q6. Does metagame concentration change across eras?
+
+**Type:** concentration analysis
+
+Calculate HHI as the sum of squared weapon shares and the top-ten cumulative share within each mode-era. Use the complete positive-pick distribution, not a sample of popular weapons. The optional website importer performs this calculation from the existing metrics CSV.
+
+## Q7. Which updates contain documented balance changes?
+
+**Type:** data integration
+
+Extract official update versions and adjustment text, record source URLs, and separate direct weapon changes from contextual multiplayer changes. Retain uncertain classifications for review.
+
+## Q8. How do affected weapons change after an update?
+
+**Type:** event-window comparison
+
+Compare observed pick and win rates in nominal 21-day pre/post windows excluding release day. Calculate absolute percentage-point changes and report observed days and sample sizes. Do not infer causal effects from before/after differences.
+
+## Q9. Do buff and nerf labels predict the direction of observed response?
+
+**Type:** descriptive comparison
+
+Separate exact single-direction labels from mixed or interpretation-required rows. Compare the distribution of percentage-point changes and report group sizes. A formal inference would need dependence-aware uncertainty estimates and manually reviewed labels.
+
+## Q10. Which weapons warrant additional balance review?
+
+**Type:** decision support
+
+Use sustained dominance, mode differences and post-update response to prioritize investigation. Require sufficient samples and contextual review before recommending a specific balance change.

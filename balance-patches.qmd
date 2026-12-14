@@ -1,0 +1,57 @@
+---
+title: Balance Patch Impact Analysis
+title-block-banner: '#041e42'
+title-block-banner-color: '#e3e3e5'
+---
+
+## Q7. Constructing the intervention history
+
+Nintendo's notes distinguish direct adjustments from other multiplayer changes. The project extracts version dates, scope, affected weapon names, change text and direction hints. A catalog maps adjustments affecting shared main, sub or special weapons to individual weapon kits. Multiple changes may affect the same kit in one update.
+
+![Extracted event-row counts from the Nintendo history audit; rows are not unique patches.](assets/figures/patch_audit.png){#fig-patch-audit width="95%"}
+
+| Audit metric | Count |
+|---|---:|
+| Versions in supplied Nintendo history | 44 |
+| Observed archive versions covered | 42 / 42 |
+| Weapon adjustment rows | 760 |
+| Multiplayer context rows | 901 |
+| Historical tables not parsed | 21 |
+
+Complete version coverage does not guarantee that all details are parsed or that direction labels are reliable. The audit explicitly records unparsed tables and requires manual interpretation of ambiguous changes.
+
+## Q8. Event-window methodology
+
+The committed impact table contains 5,064 weapon–patch–mode comparisons. It uses nominal 21-day windows before and after the official release date, excluding release day. Actual observed days can be fewer. Pick share is normalized by all mode picks in the corresponding window, and the post-minus-pre change is reported in percentage points. Win-rate changes use the same difference scale. The sample status is retained and low-sample comparisons should not be treated as stable estimates.
+
+## Case study 1: .96 Gal, version 2.0.0
+
+The catalog associates this kit with Ink Vac, a special weapon changed in the update. Its recorded label is `requires_interpretation`. Observed pick share falls in all four modes. In Rainmaker it moves from 0.737% to 0.408%, a decline of 0.330 percentage points (44.7% relative). Observed win rate also drops from 50.31% to 47.04%. Clam Blitz is an exception on performance, with a slight increase in win rate despite lower usage.
+
+## Case study 2: Luna Blaster, version 8.0.0
+
+The committed main-weapon comparison shows lower pick share and observed win rate in every ranked mode. In Clam Blitz, observed win rate moves from 57.03% to 50.17% (−6.86 percentage points), based on 263 pre-window and 287 post-window picks. The direction label requires interpretation; the result does not establish that the adjustment was a nerf or caused the observed decline.
+
+## Case study 3: Neo Splash-o-matic, version 12.0.0
+
+The recorded change labels contain both `buff` and `nerf`. In Splat Zones, observed win rate rises from 50.56% to 53.33% while pick share falls slightly. Rainmaker shows a decline in both outcomes. Only six post-update days are observed, so this comparison is especially preliminary.
+
+![Change in pick share for the three selected kit/update examples, by ranked mode. Positive and negative values represent observed differences, not causal effects.](assets/figures/patch_pick_delta.png){#fig-patch-pick-delta width="95%"}
+
+![Change in observed win rate for the same examples. Version 12.0.0 has only six observed post-update days.](assets/figures/patch_win_delta.png){#fig-patch-win-delta width="95%"}
+
+[Download the selected case-study rows](assets/data/patch_examples.csv). These three cases are illustrative, not a random or representative sample of all changes.
+
+## Q9. Buffs versus nerfs
+
+The direction field can contain multiple labels, ambiguous interpretations or incomplete information. A valid descriptive comparison should isolate exact single-direction labels and distinguish them from mixed/uncertain rows. The importer reports group counts and median changes using the source's sufficient-sample label and a minimum observed-day filter. It does not assert statistical significance. A more rigorous study would compare affected kits against credible controls, handle concurrent changes and account for dependence within patches and uploads.
+
+{{< include _includes/patch-full.qmd >}}
+
+## Interpretation for balance designers
+
+Normalize pick counts before comparing update periods. Distinguish the direction of a documented mechanical change from its observed consequences. Investigate conflicting responses across modes, and revisit incomplete recent windows before making decisions. A before/after association alone is insufficient to claim that an update improved overall game balance.
+
+## Sources
+
+[Nintendo extraction audit](https://github.com/rgeorge-gt/dsan6000-final-project/blob/main/config/nintendo/nintendo_extraction_audit.json) · [Timeline](https://github.com/rgeorge-gt/dsan6000-final-project/blob/main/config/nintendo/balance_patch_timeline.csv) · [Adjustment catalog](https://github.com/rgeorge-gt/dsan6000-final-project/blob/main/config/nintendo/nintendo_balance_changes.csv) · [Full patch-impact CSV](https://github.com/rgeorge-gt/dsan6000-final-project/blob/main/reports/analysis/patch_impact_analysis.csv)

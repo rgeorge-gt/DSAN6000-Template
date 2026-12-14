@@ -1,25 +1,58 @@
 project:
-  type: manuscript
+  type: website
   output-dir: docs
+  render:
+  - index.qmd
+  - business-questions.qmd
+  - data.qmd
+  - eda.qmd
+  - meta.qmd
+  - balance-patches.qmd
+  - conclusion.qmd
   resources:
-    - assets/data/**
-
-manuscript:
-  article: index.qmd
-  code-links:
-    - repo
-    - text: Analysis Repository
-      icon: github
+  - assets/data/**
+  - assets/figures/**
+  - images/**
+  - .nojekyll
+website:
+  title: DSAN 6000 | Splatoon 3
+  site-url: https://rgeorge-gt.github.io/DSAN6000-Template/
+  repo-url: https://github.com/rgeorge-gt/DSAN6000-Template
+  navbar:
+    background: '#041e42'
+    foreground: '#e3e3e5'
+    left:
+    - href: index.qmd
+      text: Home
+    - href: business-questions.qmd
+      text: Business Questions
+    - href: data.qmd
+      text: Data & Computing
+    - href: eda.qmd
+      text: EDA
+    - href: meta.qmd
+      text: Metagame
+    - href: balance-patches.qmd
+      text: Balance Patches
+    - href: conclusion.qmd
+      text: Conclusion
+    right:
+    - icon: github
       href: https://github.com/rgeorge-gt/dsan6000-final-project
-      target: _blank
-
+      aria-label: Analysis repository
+  search: true
+  page-navigation: true
 format:
   html:
+    theme: cosmo
     toc: true
-    number-sections: true
-    css: "./style.css"
-    mainfont: "Caslon, Adobe Caslon Pro, Georgia, serif"
-  pdf: default
-
+    toc-depth: 3
+    toc-title: On this page
+    number-sections: false
+    css:
+    - style.css
+    - navigation.css
+    mainfont: Caslon, Adobe Caslon Pro, Georgia, serif
+    code-overflow: wrap
 execute:
   enabled: false

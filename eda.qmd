@@ -1,0 +1,49 @@
+---
+title: Exploratory Data Analysis
+title-block-banner: '#041e42'
+title-block-banner-color: '#e3e3e5'
+---
+
+## Q1. Archive coverage
+
+| Metric | Initial full-archive EDA |
+|---|---:|
+| Battle upload records | 5,886,306 |
+| Observed software versions | 42 |
+| First observed rotation (UTC) | 2022-09-26 00:00 |
+| Last observed rotation (UTC) | 2026-11-23 22:00 |
+| Missing/invalid version, period or outcome | 0 each |
+
+![Upload counts by recorded software version. Source: initial EDA report; versions are not balance eras.](assets/figures/version_coverage.png){#fig-version-coverage width="95%"}
+
+Version 9.1.0 has the largest observed upload count (369,835), while the earliest observed version has 5,584. Version 12.0.0 contributes 25,101 records. Counts reflect both the length of each release period and community reporting volume; they should not be interpreted as active player counts.
+
+![Upload volume grouped by major software version, not normalized by time.](assets/figures/major_coverage.png){#fig-major-coverage width="95%"}
+
+The coverage distribution motivates comparisons based on proportions and explicit sample-size checks rather than raw counts alone. Download the [version counts](assets/data/version_coverage.csv) used in both figures.
+
+## Q2. Measuring weapon selection
+
+For a given mode and era, pick share is the number of observed selections of a weapon divided by all eligible selections in that group. Win rate is the number of winning selections divided by selections with a valid outcome. A match can contribute multiple selections, so individual picks are not independent observations.
+
+In the earliest observed Splat Zones era (1.1.1), the committed metrics report 10,164 eligible selections. The .52 Gal accounts for 741 (7.29%) and Splattershot accounts for 713 (7.01%). Their observed win rates are 48.31% and 50.77%, respectively. The mode baseline is 49.05%. The difference illustrates why usage alone is not a performance measure.
+
+| Weapon | Picks | Pick share | Win rate |
+|---|---:|---:|---:|
+| .52 Gal | 741 | 7.29% | 48.31% |
+| Splattershot | 713 | 7.01% | 50.77% |
+| Sloshing Machine (`screwslosher`) | 675 | 6.64% | 52.59% |
+| Splattershot Jr. | 629 | 6.19% | 50.40% |
+| Splash-o-matic | 606 | 5.96% | 53.47% |
+
+## Q3 and Q4. Context matters
+
+Mode-specific summaries are available in the committed metrics. Map-level results require the deeper Parquet aggregation documented in the repository; no map ranking is asserted here. In both cases, use a minimum pick count and compare within compatible mode/era contexts.
+
+## Complete aggregate summaries
+
+{{< include _includes/eda-full.qmd >}}
+
+## Sources
+
+[Initial EDA report](https://github.com/rgeorge-gt/dsan6000-final-project/blob/main/reports/eda/eda_report.md) · [Patch weapon metrics](https://github.com/rgeorge-gt/dsan6000-final-project/blob/main/reports/analysis/patch_weapon_metrics.csv)
