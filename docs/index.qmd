@@ -2,7 +2,7 @@
 title: "Evaluating Weapon Balance and Metagame Evolution in Splatoon 3"
 subtitle: "DSAN 6000: Big Data & Cloud Computing — Fall 2026"
 authors:
-  - name: Robert George
+  - name: Robert George & Kye Toussaint
     affiliation: Georgetown University, Data Science and Analytics
 date: 2026-12-13
 bibliography: Splatoon3_Project.bib
