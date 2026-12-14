@@ -1,14 +1,6 @@
-@font-face {
-  font-family: "Caslon";
-  src: url("/assets/adobe-caslon-pro-4.otf") format("opentype");
-}
-
-p {
-  font-size: 1.1rem;
-  font-weight: 500;
-  font-style: normal;
-}
-
-.sc {
-  font-variant: small-caps;
-}
+/* Original DSAN manuscript styling; use installed Caslon when available. */
+body { font-family: Caslon, "Adobe Caslon Pro", Georgia, serif; }
+p { font-size: 1.1rem; font-weight: 500; font-style: normal; }
+.sc { font-variant: small-caps; }
+/* Keep wide analytical tables readable on small screens. */
+.table { font-size: 0.94rem; }

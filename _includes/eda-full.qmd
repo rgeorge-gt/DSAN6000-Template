@@ -1,0 +1,1 @@
+The figures above are based on verified published examples. To add full-distribution summaries from the complete committed CSVs, run the website importer described in `WEBSITE_SETUP.md`. The current section does not extrapolate from selected rows to the entire dataset.

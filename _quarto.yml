@@ -1,14 +1,16 @@
 project:
   type: manuscript
   output-dir: docs
+  resources:
+    - assets/data/**
 
 manuscript:
   article: index.qmd
   code-links:
     - repo
-    - text: Use This Template
-      icon: box-arrow-up-right
-      href: https://github.com/new?template_name=dsan5650-project-deconfounding&template_owner=jpowerj
+    - text: Analysis Repository
+      icon: github
+      href: https://github.com/rgeorge-gt/dsan6000-final-project
       target: _blank
 
 format:
@@ -16,5 +18,8 @@ format:
     toc: true
     number-sections: true
     css: "./style.css"
-    mainfont: "Caslon, serif"
+    mainfont: "Caslon, Adobe Caslon Pro, Georgia, serif"
   pdf: default
+
+execute:
+  enabled: false
